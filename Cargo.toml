@@ -7,7 +7,7 @@ name = "zenoh-cli"
 publish = false
 readme = "README.md"
 repository = "https://github.com/dmweis/zenoh-cli"
-version = "0.11.0"
+version = "1.10.2"
 
 [[bin]]
 name = "z_scout"
@@ -25,25 +25,47 @@ name = "z_put_float"
 name = "z_delete"
 
 [[bin]]
+name = "z_formats"
+
+[[bin]]
+name = "z_bytes"
+
+[[bin]]
 name = "z_pub"
 
 [[bin]]
 name = "z_pub_shm"
+required-features = ["shared-memory", "unstable"]
 
 [[bin]]
 name = "z_sub"
 
 [[bin]]
+name = "z_sub_shm"
+required-features = ["shared-memory", "unstable"]
+
+[[bin]]
 name = "z_pull"
 
 [[bin]]
+name = "z_querier"
+
+[[bin]]
 name = "z_queryable"
+
+[[bin]]
+name = "z_queryable_shm"
+required-features = ["shared-memory", "unstable"]
 
 [[bin]]
 name = "z_storage"
 
 [[bin]]
 name = "z_get"
+
+[[bin]]
+name = "z_get_shm"
+required-features = ["shared-memory", "unstable"]
 
 [[bin]]
 name = "z_forward"
@@ -65,30 +87,52 @@ name = "z_sub_thr"
 
 [[bin]]
 name = "z_pub_shm_thr"
+required-features = ["shared-memory", "unstable"]
 
 [[bin]]
 name = "z_ping"
 
 [[bin]]
+name = "z_ping_shm"
+required-features = ["shared-memory", "unstable"]
+
+[[bin]]
 name = "z_pong"
 
 [[bin]]
-name = "z_formats"
+name = "z_alloc_shm"
+required-features = ["shared-memory", "unstable"]
+
+[[bin]]
+name = "z_bytes_shm"
+required-features = ["shared-memory", "unstable"]
+
+[[bin]]
+name = "z_posix_shm_provider"
+required-features = ["shared-memory", "unstable"]
 
 # Debian package
 [package.metadata.deb]
 maintainer = "David Weis <dweis7@gmail.com>"
 maintainer-scripts = "debian/"
 
-[dependencies]
-futures = "0.3.30"
-rand = {version = "0.8.5", default-features = false, features = ["default"]}
-tokio = { version = "1.38.0", features = ["full"] } 
+[features]
+default = ["shared-memory", "unstable"]
+shared-memory = ["zenoh/shared-memory"]
+unstable = ["zenoh/unstable"]
 
-clap = {version = "4.5.6", features = ["derive"]}
+[dependencies]
+clap = { version = "4.5.47", features = ["derive"] }
+futures = "0.3.31"
+prost = "0.14.1"
+rand = "0.8.5"
+serde_json = "1.0.145"
+tokio = { version = "1.47.1", features = ["full"] }
 
 # zenoh
-zenoh = {version = "0.11.0", features = ["shared-memory"]}
-zenoh-config = "0.11.0"
-zenoh-ext = "0.11.0"
-zenoh-util = "0.11.0"
+zenoh = "1.10.2"
+zenoh-ext = { version = "1.10.2", features = ["unstable"] }
+
+[build-dependencies]
+prost-build = "0.14.1"
+which = "7.0.2"
