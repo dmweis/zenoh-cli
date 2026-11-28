@@ -12,7 +12,7 @@ I mostly repackaged them so that I can build a simple debian package out of them
 Tools can be run using
 
 ```bash
-cargo run --bin z_pub -- -k hello --value "it is i"
+cargo run --bin z_pub -- -k hello --payload "it is i"
 ```
 
 ## Installing
@@ -25,7 +25,7 @@ If you don't have `cargo-deb` installed you can install it with `make install-de
 After install you can run tools by name:
 
 ```bash
-z_pub  --key FOO --value BAR
+z_pub --key FOO --payload BAR
 ```
 
 ## Warning
